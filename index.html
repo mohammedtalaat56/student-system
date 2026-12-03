@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><meta charset="UTF-8"><title>نتائج الطلاب</title></head>
+<body>
+<h1>افتح الـ Console (F12)</h1>
+<script>
+class Student {
+  constructor(id, name, grades, attendance) {
+    this.id = id;
+    this.name = name;
+    this.grades = grades;
+    this.attendance = attendance;
+  }
+  calculateAverage() {
+    const total = this.grades.reduce((sum, g) => sum + g, 0);
+    return total / this.grades.length;
+  }
+  getGrade(avg) {
+    if (avg >= 90) return "A";
+    else if (avg >= 80) return "B";
+    else if (avg >= 70) return "C";
+    else if (avg >= 60) return "D";
+    else if (avg >= 50) return "E";
+    else return "F";
+  }
+  getFinalResult() {
+    if (this.calculateAverage() >= 50 && this.attendance >= 75) return "ناجح";
+    return "يحتاج مراجعة";
+  }
+}
+
+const studentsList = [
+  new Student(101, "أحمد", [90, 85, 95], 90),
+  new Student(102, "سارة", [70, 65, 75], 70),
+  new Student(103, "عمر", [45, 40, 48], 85),
+  new Student(104, "منى", [49, 47, 44], 90)
+];
+
+studentsList.forEach(s => {
+  const avg = s.calculateAverage();
+  console.log(`الاسم: ${s.name} | المتوسط: ${avg.toFixed(2)} | التقدير: ${s.getGrade(avg)} | النتيجة: ${s.getFinalResult()}`);
+});
+
+const struggling = studentsList.filter(s => {
+  const avg = s.calculateAverage();
+  return avg >= 40 && avg <= 49;
+});
+
+const afterMercy = struggling.map(s => ({
+  name: s.name,
+  oldAverage: s.calculateAverage(),
+  newAverage: s.calculateAverage() + 5
+}));
+
+const total = afterMercy.reduce((sum, s) => sum + s.newAverage, 0);
+const mercyAverage = afterMercy.length === 0 ? 0 : total / afterMercy.length;
+
+console.log("الطلاب المتعثرين بعد الرأفة:", afterMercy);
+console.log("متوسط المتعثرين بعد التعديل:", mercyAverage.toFixed(2));
+</script>
+</body>
+</html>
